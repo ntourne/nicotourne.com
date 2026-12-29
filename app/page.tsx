@@ -34,9 +34,12 @@ export default async function HomePage() {
             className="size-16 rounded-md sm:size-24"
           />
           <div className="grow">
-            <h1 className="font-semibold text-2xl tracking-tight">
-              {profile.name}
-            </h1>
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="font-semibold text-2xl tracking-tight">
+                {profile.name}
+              </h1>
+              <ThemeToggle />
+            </div>
             <p className="mt-0.5 text-balance text-muted">{profile.tagline}</p>
             {/* Letters start about 2px inside their box and the logos don't, so the margin lines them up. */}
             <ul className="mt-2.5 ml-0.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
@@ -46,9 +49,6 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="self-start">
-            <ThemeToggle />
           </div>
         </div>
       </header>
