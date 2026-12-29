@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FollowOnX } from "@/components/follow-on-x";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -24,33 +25,37 @@ export default async function HomePage() {
     <>
       <JsonLd data={homeStructuredData()} />
       <header>
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex items-start gap-4 sm:items-center sm:gap-5">
           <Image
             src={avatar}
             alt={`Pixel art portrait of ${profile.name}`}
             loading="eager"
-            sizes="80px"
-            className="size-16 rounded-md sm:size-20"
+            sizes="96px"
+            className="size-16 rounded-md sm:size-24"
           />
           <div className="grow">
             <h1 className="font-semibold text-2xl tracking-tight">
               {profile.name}
             </h1>
-            <p className="mt-1 text-balance text-muted">{profile.tagline}</p>
+            <p className="mt-0.5 text-balance text-muted">{profile.tagline}</p>
+            <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+              {links.map((link) => (
+                <li key={link.label}>
+                  {link.label === "X" ? (
+                    <FollowOnX href={link.url} />
+                  ) : (
+                    <SiteLink href={link.url} rel="me" className="text-link">
+                      {link.label}
+                    </SiteLink>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="self-start">
             <ThemeToggle />
           </div>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {links.map((link) => (
-            <li key={link.label}>
-              <SiteLink href={link.url} rel="me" className="text-link">
-                {link.label}
-              </SiteLink>
-            </li>
-          ))}
-        </ul>
       </header>
 
       <main>
