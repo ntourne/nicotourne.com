@@ -8,6 +8,7 @@ import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { formatDate, listArticles } from "@/lib/articles";
+import { getCurrentBooks } from "@/lib/books";
 import { homeStructuredData } from "@/lib/structured-data";
 import avatar from "@/public/avatar.jpg";
 
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const books = await getCurrentBooks();
+
   return (
     <>
       <JsonLd data={homeStructuredData()} />
@@ -123,6 +126,36 @@ export default function HomePage() {
             ))}
           </ul>
         </Section>
+
+        {books.length > 0 && (
+          <Section title="Currently reading">
+            <ul className="space-y-3">
+              {books.map((book) => (
+                <li
+                  key={book.url}
+                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                >
+                  <a href={book.url} className="title-link">
+                    {book.title}
+                  </a>
+                  <span className="shrink-0 text-muted text-sm">
+                    {book.author}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-muted text-sm">
+              From my{" "}
+              <a
+                href={`https://www.goodreads.com/user/show/${profile.goodreadsId}`}
+                className="text-foreground text-link"
+              >
+                Goodreads
+              </a>
+              .
+            </p>
+          </Section>
+        )}
       </main>
     </>
   );

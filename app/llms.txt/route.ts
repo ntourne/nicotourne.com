@@ -1,5 +1,5 @@
 import { markdownResponse, siteMarkdown } from "@/lib/markdown";
 
-export function GET() {
-  return markdownResponse(siteMarkdown());
+export async function GET() {
+  return markdownResponse(await siteMarkdown());
 }

@@ -5,6 +5,8 @@ export const profile = {
   url: "https://nicotourne.com",
   description:
     "Nicolas Tourne is a Principal Engineer at Twilight. He builds web products, mostly in crypto and finance, and writes about software, AI and Web3.",
+  /** From the address of the Goodreads profile: goodreads.com/user/show/<id>. */
+  goodreadsId: "77754274",
   analyticsId: "G-XN1RCRRXP3",
 };
 

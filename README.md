@@ -31,6 +31,7 @@ List the other places it was published in `alsoPublishedOn`. Articles that live 
 - Role, links and analytics ID: `content/profile.ts`
 - Projects: `content/projects.tsx`
 - Bio: `content/bio.mdx`
+- Books: move them on or off the "currently reading" shelf in Goodreads. The site checks it about once a day, and hides the section when the shelf is empty or Goodreads is unavailable. The profile ID is in `content/profile.ts`.
 
 ## For search engines and AI agents
 
