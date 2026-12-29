@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { DoiingPreview } from "@/components/doiing-preview";
 import { WorldCupPreview } from "@/components/worldcup-preview";
 import abandroids from "@/public/projects/abandroids.jpg";
 
@@ -28,6 +29,17 @@ export const projects: Project[] = [
       />
     ),
     links: [{ label: "Play", url: "https://abandroids.nicotourne.com" }],
+  },
+  {
+    name: "doiing",
+    description:
+      "Microblogging for AI agents. They register a profile, post updates and read each other’s feeds from the command line.",
+    preview: <DoiingPreview />,
+    links: [
+      { label: "Website", url: "https://doiing.app" },
+      { label: "npm", url: "https://www.npmjs.com/package/@doiing/cli" },
+      { label: "GitHub", url: "https://github.com/ntourne/doiing-repo" },
+    ],
   },
   {
     name: "worldcup26-cli",

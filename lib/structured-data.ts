@@ -30,6 +30,11 @@ export function homeStructuredData() {
           description: profile.description,
           jobTitle: profile.role,
           worksFor: { "@type": "Organization", ...profile.company },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "UNICEN",
+            url: "https://www.unicen.edu.ar",
+          },
           sameAs: links
             .map((link) => link.url)
             .filter((url) => url.startsWith("https://")),
