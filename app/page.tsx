@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FollowOnX } from "@/components/follow-on-x";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLink } from "@/components/site-link";
+import { SocialLink } from "@/components/social-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
@@ -41,13 +41,7 @@ export default async function HomePage() {
             <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
               {links.map((link) => (
                 <li key={link.label}>
-                  {link.label === "X" ? (
-                    <FollowOnX href={link.url} />
-                  ) : (
-                    <SiteLink href={link.url} rel="me" className="text-link">
-                      {link.label}
-                    </SiteLink>
-                  )}
+                  <SocialLink {...link} />
                 </li>
               ))}
             </ul>
