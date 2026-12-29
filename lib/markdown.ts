@@ -32,7 +32,7 @@ ${readMarkdown("bio.mdx")}
 
 ${writing.join("\n")}
 
-## Projects
+## Side projects
 
 ${work.join("\n")}
 ${books.length > 0 ? `\n## Currently reading\n\n${books.join("\n")}\n` : ""}

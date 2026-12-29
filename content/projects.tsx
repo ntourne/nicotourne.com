@@ -28,7 +28,9 @@ export const projects: Project[] = [
         className="size-full object-cover"
       />
     ),
-    links: [{ label: "Play", url: "https://abandroids.nicotourne.com" }],
+    links: [
+      { label: "Play in browser", url: "https://abandroids.nicotourne.com" },
+    ],
   },
   {
     name: "doiing",

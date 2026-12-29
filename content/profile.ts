@@ -13,8 +13,12 @@ export const profile = {
   analyticsId: "G-XN1RCRRXP3",
 };
 
+/** Shown in the header as a logo and an action. Logos are in components/social-link.tsx. */
 export const links = [
-  { label: "GitHub", url: "https://github.com/ntourne" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/nicolastourne/" },
-  { label: "X", url: "https://x.com/nicotourne" },
-];
+  {
+    label: "LinkedIn",
+    action: "Connect",
+    url: "https://www.linkedin.com/in/nicolastourne/",
+  },
+  { label: "X", action: "Follow", url: "https://x.com/nicotourne" },
+] as const;

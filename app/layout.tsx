@@ -43,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <ThemeScript />
       </head>
-      <body className="mx-auto max-w-2xl px-6 py-16 font-sans sm:py-24">
+      <body className="mx-auto max-w-2xl px-6 pt-10 pb-16 font-sans sm:pt-16 sm:pb-24">
         {children}
       </body>
       {process.env.VERCEL_ENV === "production" && (
