@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
+import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { articles } from "@/content/articles";
 import { profile } from "@/content/profile";
@@ -76,9 +77,12 @@ export default async function ArticlePage({ params }: PageProps<"/[slug]">) {
                 <Fragment key={place.url}>
                   {index > 0 &&
                     (index === alsoPublishedOn.length - 1 ? " and " : ", ")}
-                  <a href={place.url} className="text-foreground text-link">
+                  <SiteLink
+                    href={place.url}
+                    className="text-foreground text-link"
+                  >
                     {place.label}
-                  </a>
+                  </SiteLink>
                 </Fragment>
               ))}
               .

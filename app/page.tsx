@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
+import { SiteLink } from "@/components/site-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
@@ -44,9 +45,9 @@ export default async function HomePage() {
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {links.map((link) => (
             <li key={link.label}>
-              <a href={link.url} rel="me" className="text-link">
+              <SiteLink href={link.url} rel="me" className="text-link">
                 {link.label}
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -54,7 +55,7 @@ export default async function HomePage() {
 
       <main>
         <div className="mt-10 space-y-4 leading-7 [&_a]:text-link">
-          <Bio components={{ a: NewTabLink }} />
+          <Bio />
         </div>
 
         <Section title="Writing">
@@ -65,13 +66,13 @@ export default async function HomePage() {
                 className="flex items-baseline justify-between gap-6"
               >
                 {"url" in article ? (
-                  <a href={article.url} className="title-link">
+                  <SiteLink href={article.url} className="title-link">
                     {article.title}
                     <span aria-hidden="true" className="text-muted">
                       {"\u00a0↗"}
                     </span>
                     <span className="sr-only"> (on X)</span>
-                  </a>
+                  </SiteLink>
                 ) : (
                   <Link href={`/${article.slug}`} className="title-link">
                     {article.title}
@@ -100,23 +101,26 @@ export default async function HomePage() {
                 </div>
                 <div>
                   <h3 className="font-medium">
-                    <a href={project.links[0].url} className="title-link">
+                    <SiteLink
+                      href={project.links[0].url}
+                      className="title-link"
+                    >
                       {project.name}
-                    </a>
+                    </SiteLink>
                   </h3>
                   <p className="mt-1.5 text-muted leading-6">
                     {project.description}
                   </p>
                   <p className="mt-2 flex gap-4 text-sm">
                     {project.links.map((link) => (
-                      <a
+                      <SiteLink
                         key={link.url}
                         href={link.url}
-                        aria-label={`${project.name}: ${link.label}`}
                         className="text-link"
                       >
+                        <span className="sr-only">{project.name}: </span>
                         {link.label}
-                      </a>
+                      </SiteLink>
                     ))}
                   </p>
                 </div>
@@ -142,9 +146,9 @@ export default async function HomePage() {
                     )}
                   </div>
                   <div>
-                    <a href={book.url} className="title-link">
+                    <SiteLink href={book.url} className="title-link">
                       {book.title}
-                    </a>
+                    </SiteLink>
                     <p className="mt-1 text-muted text-sm">{book.author}</p>
                   </div>
                 </li>
@@ -152,27 +156,18 @@ export default async function HomePage() {
             </ul>
             <p className="mt-6 text-muted text-sm">
               From my{" "}
-              <a
+              <SiteLink
                 href={`https://www.goodreads.com/user/show/${profile.goodreadsId}`}
                 className="text-foreground text-link"
               >
                 Goodreads
-              </a>
+              </SiteLink>
               .
             </p>
           </Section>
         )}
       </main>
     </>
-  );
-}
-
-function NewTabLink({ href, children }: ComponentProps<"a">) {
-  return (
-    <a href={href} target="_blank" rel="noopener">
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
   );
 }
 
