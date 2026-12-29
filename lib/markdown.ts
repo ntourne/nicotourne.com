@@ -19,7 +19,7 @@ export async function siteMarkdown(): Promise<string> {
   );
   const books = (await getBooks()).map(
     (book) =>
-      `- [${book.title}](${book.url}), by ${book.author}${book.readingNow ? " (reading now)" : ""}`,
+      `- [${book.title}](${book.url}), by ${book.author}${book.readingNow ? "" : " (finished)"}`,
   );
   const contact = links.map((link) => `- [${link.label}](${link.url})`);
 
@@ -36,7 +36,7 @@ ${writing.join("\n")}
 ## Side projects
 
 ${work.join("\n")}
-${books.length > 0 ? `\n## Reading lately\n\n${books.join("\n")}\n` : ""}
+${books.length > 0 ? `\n## Currently reading\n\n${books.join("\n")}\n` : ""}
 ## Contact
 
 ${contact.join("\n")}

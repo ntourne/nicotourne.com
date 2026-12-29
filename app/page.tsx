@@ -123,7 +123,7 @@ export default async function HomePage() {
         </Section>
 
         {books.length > 0 && (
-          <Section title="Reading lately">
+          <Section title="Currently reading">
             <ul className="flex flex-wrap gap-4 sm:gap-5">
               {books.map((book) => (
                 <BookCover key={book.url} book={book} />

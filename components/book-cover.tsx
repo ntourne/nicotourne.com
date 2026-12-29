@@ -8,7 +8,7 @@ import type { Book } from "@/lib/books";
  */
 export function BookCover({ book }: { book: Book }) {
   const [title, ...subtitle] = book.title.split(": ");
-  const name = `${book.title}, by ${book.author}${book.readingNow ? ", reading now" : ""}`;
+  const name = `${book.title}, by ${book.author}${book.readingNow ? "" : ", finished"}`;
 
   return (
     <li className="group relative">
@@ -43,8 +43,7 @@ export function BookCover({ book }: { book: Book }) {
           <p className="mt-0.5 text-muted">{subtitle.join(": ")}</p>
         )}
         <p className="mt-2 text-muted">
-          {book.author}
-          {book.readingNow && " · Reading now"}
+          {book.author} · {book.readingNow ? "Reading now" : "Finished"}
         </p>
       </div>
     </li>
