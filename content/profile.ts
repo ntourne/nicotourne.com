@@ -20,5 +20,5 @@ export const links = [
     action: "Connect",
     url: "https://www.linkedin.com/in/nicolastourne/",
   },
-  { label: "X", action: "Follow me", url: "https://x.com/nicotourne" },
+  { label: "X", action: "Follow", url: "https://x.com/nicotourne" },
 ] as const;
