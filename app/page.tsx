@@ -35,9 +35,7 @@ export default async function HomePage() {
             <h1 className="font-semibold text-2xl tracking-tight">
               {profile.name}
             </h1>
-            <p className="mt-1 text-muted">
-              {profile.role} at {profile.company.name}
-            </p>
+            <p className="mt-1 text-balance text-muted">{profile.tagline}</p>
           </div>
           <div className="self-start">
             <ThemeToggle />
