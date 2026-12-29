@@ -157,7 +157,7 @@ export default async function HomePage() {
             <p className="mt-6 text-muted text-sm">
               From my{" "}
               <SiteLink
-                href={`https://www.goodreads.com/user/show/${profile.goodreadsId}`}
+                href={profile.goodreadsUrl}
                 className="text-foreground text-link"
               >
                 Goodreads
