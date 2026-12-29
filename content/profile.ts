@@ -1,5 +1,7 @@
 export const profile = {
   name: "Nicolas Tourne",
+  /** Shown under the name. Page titles and structured data use the role. */
+  tagline: "Builder at heart, engineer by trade",
   role: "Principal Engineer",
   company: { name: "Twilight", url: "https://twilight.co" },
   url: "https://nicotourne.com",
