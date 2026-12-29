@@ -47,7 +47,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="mx-auto max-w-2xl px-6 py-10 font-sans sm:py-16">
         {children}
         <footer className="mt-16 flex items-center justify-between gap-6 border-line border-t pt-6 text-muted text-sm">
-          <p>{profile.footer}</p>
+          <p className="group">
+            {profile.footer.text}{" "}
+            <span
+              aria-hidden="true"
+              className="inline-block origin-left align-[-0.1em] text-base leading-none motion-safe:transition-[scale] motion-safe:duration-200 motion-safe:group-hover:scale-175 motion-safe:group-hover:animate-wave"
+            >
+              {profile.footer.flag}
+            </span>
+          </p>
           <ThemeToggle />
         </footer>
       </body>

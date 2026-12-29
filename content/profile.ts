@@ -4,7 +4,7 @@ export const profile = {
   tagline: "Builder at heart, engineer by trade",
   role: "Principal Engineer",
   company: { name: "Twilight", url: "https://twilight.co" },
-  footer: "Greetings from Argentina 🇦🇷",
+  footer: { text: "Greetings from Argentina", flag: "🇦🇷" },
   url: "https://nicotourne.com",
   description:
     "I’ve been building digital products for years. Now I build them with AI agents. Principal Engineer at Twilight, writing about software, AI and Web3.",
