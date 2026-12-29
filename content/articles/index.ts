@@ -4,6 +4,7 @@ import AgentHarness from "./agent-harness.mdx";
 import ExploringRealWorldAssets from "./exploring-real-world-assets.mdx";
 import HowWillAiChange from "./how-will-ai-change-the-way-we-write-software.mdx";
 import LivingOnTheEdge from "./living-on-the-edge.mdx";
+import TheWebWasJustTheRehearsal from "./the-web-was-just-the-rehearsal.mdx";
 import WhatIsNftTokenGating from "./what-is-nft-token-gating.mdx";
 
 export type Article = {
@@ -35,6 +36,21 @@ export const articles: Article[] = [
       },
     ],
     Content: AgentHarness,
+  },
+  {
+    slug: "the-web-was-just-the-rehearsal",
+    title:
+      "The Web Was Just the Rehearsal: How Agents Will Rewrite the Internet",
+    description:
+      "The web first copied desktop software, then enabled things that could only exist online. AI agents look set to follow the same two-phase pattern.",
+    date: "2026-03-10",
+    alsoPublishedOn: [
+      {
+        label: "X",
+        url: "https://x.com/nicotourne/status/2031369137813905685",
+      },
+    ],
+    Content: TheWebWasJustTheRehearsal,
   },
   {
     slug: "exploring-real-world-assets",
@@ -109,11 +125,4 @@ export const articles: Article[] = [
   },
 ];
 
-export const externalArticles: ExternalArticle[] = [
-  {
-    title:
-      "The Web Was Just the Rehearsal: How Agents Will Rewrite the Internet",
-    date: "2026-03-10",
-    url: "https://x.com/nicotourne/status/2031369137813905685",
-  },
-];
+export const externalArticles: ExternalArticle[] = [];
