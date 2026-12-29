@@ -33,16 +33,16 @@ export default async function HomePage() {
             sizes="96px"
             className="size-16 rounded-md sm:size-24"
           />
+          {/* Letters start slightly inside their box, more so at larger sizes, and logos don't. The small side margins line up what you see. */}
           <div className="grow">
             <div className="flex items-center justify-between gap-2">
-              <h1 className="font-semibold text-2xl tracking-tight">
+              <h1 className="-ml-[0.4px] font-semibold text-2xl tracking-tight">
                 {profile.name}
               </h1>
               <ThemeToggle />
             </div>
             <p className="mt-0.5 text-balance text-muted">{profile.tagline}</p>
-            {/* Letters start about 2px inside their box and the logos don't, so the margin lines them up. */}
-            <ul className="mt-2.5 ml-0.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+            <ul className="mt-2.5 ml-[1.5px] flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
               {links.map((link) => (
                 <li key={link.label}>
                   <SocialLink {...link} />
