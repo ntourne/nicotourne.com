@@ -6,6 +6,7 @@
   --foreground: light-dark(#1b1b1d, #ececee);
   --muted: light-dark(#68686e, #9d9da5);
   --line: light-dark(#e4e4e7, #2a2a2e);
+  --code: light-dark(#f4f4f5, #1b1b1e);
   --underline: light-dark(#bcbcc3, #55555d);
 }
 
@@ -84,6 +85,36 @@
       line-height: 1.4;
       letter-spacing: -0.01em;
       text-wrap: balance;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      font-weight: 600;
+    }
+
+    code {
+      padding: 0.125rem 0.3125rem;
+      border-radius: 4px;
+      background: var(--code);
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+
+    pre {
+      margin-block: 1.75rem;
+      padding: 1rem 1.25rem;
+      overflow-x: auto;
+      border-radius: 6px;
+      background: var(--code);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      overflow-wrap: normal;
+    }
+
+    pre code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
     }
 
     ul,

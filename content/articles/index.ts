@@ -1,5 +1,6 @@
 import type { MDXContent } from "mdx/types";
 import AQuickIntroToNfts from "./a-quick-intro-to-nfts.mdx";
+import AgentHarness from "./agent-harness.mdx";
 import ExploringRealWorldAssets from "./exploring-real-world-assets.mdx";
 import HowWillAiChange from "./how-will-ai-change-the-way-we-write-software.mdx";
 import LivingOnTheEdge from "./living-on-the-edge.mdx";
@@ -21,6 +22,20 @@ export type Article = {
 export type ExternalArticle = { title: string; date: string; url: string };
 
 export const articles: Article[] = [
+  {
+    slug: "agent-harness",
+    title: "Agent Harness: Taming the Wild AI Agent",
+    description:
+      "How evaluation frameworks give structure, repeatability, and trust to systems that think for themselves.",
+    date: "2026-04-26",
+    alsoPublishedOn: [
+      {
+        label: "X",
+        url: "https://x.com/nicotourne/status/2048369193972559877",
+      },
+    ],
+    Content: AgentHarness,
+  },
   {
     slug: "exploring-real-world-assets",
     title: "Exploring Real World Assets (RWA)",
@@ -95,11 +110,6 @@ export const articles: Article[] = [
 ];
 
 export const externalArticles: ExternalArticle[] = [
-  {
-    title: "Agent Harness: Taming the Wild AI Agent",
-    date: "2026-04-26",
-    url: "https://x.com/nicotourne/status/2048369193972559877",
-  },
   {
     title:
       "The Web Was Just the Rehearsal: How Agents Will Rewrite the Internet",

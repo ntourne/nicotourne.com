@@ -1,0 +1,166 @@
+<Figure
+  src="/articles/agent-harness/cover.jpg"
+  alt="A black and purple Formula 1 car with “Agent Harness” written on its side, at speed on a race track."
+  width={1983}
+  height={793}
+/>
+
+_How evaluation frameworks give structure, repeatability, and trust to systems that think for themselves._
+
+You've built an AI agent. It reasons, it uses tools, it browses the web, it writes code. It works great — most of the time. But how do you _know_ when it's good enough to ship? How do you catch a regression introduced by a model upgrade at 2 AM before your users do? That's the problem an Agent Harness solves.
+
+## What is an Agent Harness?
+
+Imagine a **Formula 1 test rig**. Before any car hits the track, engineers bolt the engine to a metal frame — a "harness" — and run it at full throttle, measuring every sensor, simulating every extreme. The engine doesn't know it's on a rig; it just runs. But the engineers get data they could never safely gather on a real circuit.
+
+An **Agent Harness** does the same thing for AI agents. It's a controlled environment — a test framework — that runs your agent against a battery of scenarios, captures every action and decision, and tells you whether the agent behaved correctly. The agent doesn't know it's being tested. It just runs. And you get structured, reproducible results.
+
+> "An agent harness is the thing that tells you whether your AI did the right thing, not just whether it produced output."
+
+The distinction matters. A language model output can be fluent, confident, and completely wrong. A harness doesn't care if the prose is elegant — it cares if the agent booked the flight, filed the bug, updated the record, or made the correct decision. **Correctness over eloquence.**
+
+## The Anatomy of a Harness
+
+Think of the harness as a director running actors through a dress rehearsal. The director has a script (the test cases), a stage (the simulated environment), and a checklist of what each actor was supposed to do and say. Let's break down each component.
+
+<Figure
+  src="/articles/agent-harness/components.jpg"
+  alt="Diagram: the test suite (tasks and expectations) feeds the harness runner (environment sandbox, tool interceptor layer, trace recorder). The runner sends the task to your agent (LLM, tools, memory) and the trace to the evaluator (scorers and assertions), which produces a report (pass, fail, score)."
+  width={1200}
+  height={574}
+>
+  Core components of an agent harness. The runner orchestrates everything; the evaluator judges outcomes.
+</Figure>
+
+### 1. The Test Suite
+
+A collection of tasks — each one describing what the agent should do, and what "success" looks like. Think of it like a pilot's checklist before takeoff. Not every item will ever cause a crash if skipped, but having all of them written down, every time, means nothing gets forgotten.
+
+Good test suites cover the happy path, the edge cases, and the adversarial cases. "Book a flight from Buenos Aires to New York" is the happy path. "Book a flight when no seats are available" is the edge case. "Book a flight when the user says one date but means another" is adversarial. You need all three.
+
+### 2. The Environment Sandbox
+
+The agent needs to _do_ things — call APIs, read files, send messages. In production, those are real calls with real consequences. In the harness, they're intercepted and simulated. Like a flight simulator: the pilot makes real decisions, moves real controls, but the plane never leaves the ground.
+
+> **Key insight:** A well-designed sandbox is indistinguishable from the real environment, from the agent's perspective. If the agent can detect it's being tested, the results won't reflect real-world behavior.
+
+### 3. The Trace Recorder
+
+Every decision the agent makes, every tool call it issues, every token it generates — all of it is logged as a structured trace. This is your audit log, your debugging artifact, and your evidence. Without a trace, you're flying blind. With it, you can replay any run step by step.
+
+### 4. The Evaluator
+
+This is where judgment happens. The evaluator compares what the agent _did_ against what it _should have done_. Some checks are deterministic (did the agent call `book_flight()` with the correct parameters?). Others require their own LLM to judge (was the agent's explanation helpful and accurate?). Think of it as a senior engineer doing a code review — part automated linter, part human judgment.
+
+## Evaluation Strategies
+
+Not all evaluation is the same. The right strategy depends on what you're measuring. Borrowing from quality assurance in hardware manufacturing, there's a hierarchy: from coarse checks all the way down to precision instrumentation.
+
+<Figure
+  src="/articles/agent-harness/evaluation-pyramid.jpg"
+  alt="Pyramid, from top to bottom: human review, ground truth on ambiguous cases; LLM-as-judge, costly; regex and structural checks, medium cost; deterministic checks, fast, cheap and many."
+  width={1200}
+  height={751}
+>
+  Evaluation pyramid: automate the bottom layers, reserve human review for the hardest cases.
+</Figure>
+
+The bottom of the pyramid is cheap and fast: pure code assertions. Did the function get called? Was the return value within range? These run in milliseconds and cost nothing. The top of the pyramid — a human expert reviewing an agent's reasoning chain — is slow, expensive, and irreplaceable for calibrating the rest of the stack.
+
+- **Tool call assertion (Deterministic):** Verify the agent called exactly the right tool with the right arguments. Zero ambiguity. Binary pass/fail.
+- **Semantic correctness (LLM-as-judge):** A second LLM reviews the agent's output against a rubric. Expensive, but essential for open-ended tasks.
+- **Step efficiency (Trajectory):** Did the agent take the optimal path? Measures over-reasoning, unnecessary loops, or redundant tool calls.
+- **Pass@k (Statistical):** Run the same task k times. If the agent passes at least once, it _can_ do it — now measure how often.
+
+## A Concrete Example
+
+Let's walk through a real scenario. Imagine an agent that manages GitHub issues. The task: "Find all open bugs labeled _critical_ assigned to Alice, and summarize them in a Slack message."
+
+```typescript
+// harness/cases/github_slack.ts
+
+const testCase = {
+  id: 'gh-slack-001',
+  name: 'Critical issues summary for Alice',
+  input: {
+    instruction: 'Summarize critical open issues assigned to alice@company.com in Slack',
+  },
+  mocks: {
+    'github.listIssues': loadFixture('critical_issues_alice.json'),
+    'slack.postMessage': captureCall(),  // intercept, don't actually send
+  },
+  assertions: [
+    toolCalled('github.listIssues', { label: 'critical', assignee: 'alice' }),
+    toolCalled('slack.postMessage'),
+    outputContains('issues'),
+    llmJudge('Is the Slack message a clear, concise summary of the issues?', {
+      minScore: 0.8,
+    }),
+  ],
+};
+```
+
+Notice how the mock layer intercepts `github.listIssues` and returns a fixture — a pre-defined JSON file. The agent never hits the real GitHub API. This makes the test deterministic: the same fixture runs every time, so a failure means the agent changed, not the data.
+
+The `slack.postMessage` call is _captured_ but not sent. The harness records the exact payload the agent would have sent. Assertions then run against that captured payload. No real Slack workspace is spammed during CI.
+
+> "Mocking isn't cheating. It's the difference between testing your agent and testing your third-party APIs."
+
+## Tracing: The Agent's Flight Recorder
+
+When a commercial aircraft crashes, investigators retrieve the flight data recorder — colloquially, the black box. It captures every sensor reading, every control input, the exact sequence of events. Investigators reconstruct the final minutes in perfect detail.
+
+Agent traces serve the same purpose. Every LLM call, every tool invocation, every intermediate reasoning step is captured as a structured event with a timestamp, inputs, outputs, and duration. When an agent fails a test (or fails in production), the trace is your black box.
+
+<Figure
+  src="/articles/agent-harness/agent-trace.jpg"
+  alt="Timeline: receive task (0 ms), LLM call (340 ms, 2.1k tokens, tool use), tool call github.listIssues (42 ms), LLM call (280 ms, 1.8k tokens, final answer), complete (662 ms)."
+  width={1200}
+  height={386}
+>
+  A typical agent trace: alternating LLM calls and tool invocations, timestamped and structured.
+</Figure>
+
+Modern observability platforms like **Langfuse**, **Braintrust**, and **OpenTelemetry**-based systems can ingest these traces and provide dashboards, latency histograms, cost tracking, and regression detection — all without any changes to your agent code.
+
+## Integrating into CI/CD
+
+A harness that only runs manually is a harness that doesn't get run. The goal is to have evaluation be as automatic as unit tests — triggered on every pull request, blocking bad merges, visible in the same dashboard as your other quality signals.
+
+```yaml
+# .github/workflows/agent-eval.yml
+on: [pull_request]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run agent harness
+        run: pnpm eval:run --suite=critical --threshold=0.90
+      - name: Upload trace artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-traces
+          path: ./traces/
+```
+
+The `--threshold=0.90` flag means: if fewer than 90% of test cases pass, fail the CI build. This is your safety net against model regressions, prompt changes, or dependency upgrades that subtly break agent behavior.
+
+> 🎯 **Pro tip:** Don't aim for 100% pass rate on your first suite. Calibrate your threshold against your current baseline, then raise it incrementally. Unreachable targets cause teams to disable the harness entirely — which is worse than having no harness at all.
+
+## Common Pitfalls
+
+- **The "happy path only" trap:** If your test suite only covers the easy cases, it will give you false confidence. Think about what happens when an API returns an empty list, when a required field is missing, or when the user's instruction is ambiguous. Edge cases are where agents break — and where harnesses save you.
+- **Flaky evaluations:** LLM outputs have inherent variance. Run the same prompt ten times and you'll get ten slightly different responses, each of which might score differently against your rubric. Design your harness to handle this: use deterministic checks where possible, and for LLM-as-judge evaluations, run multiple passes and average the scores.
+- **Evaluation that doesn't reflect production:** If your mocks are too clean — returning perfect data that never exists in the real world — your harness will pass while your production agent fails. Build fixtures from real (anonymized) production data. Fidelity matters.
+
+## The Bigger Picture
+
+Agent harnesses are not just a quality tool — they're a trust infrastructure. As agents gain more autonomy and take more consequential actions, the humans who deploy them need to be able to answer: "How do we know this agent will do the right thing?"
+
+A well-designed harness is your answer. It's the difference between "it seemed to work in testing" and "we have 847 documented test cases, a 94% pass rate, and full traces for every run." One of those sentences gets you a green light from your engineering lead. The other gets you a longer conversation.
+
+The best teams treat their evaluation suites like production code: versioned, reviewed, continuously expanded. Every production incident becomes a new test case. Every near-miss becomes a regression guard. Over time, the harness becomes institutional knowledge — a living record of everything your agent should and shouldn't do.
+
+> "You can't trust what you can't measure. And with AI agents, trust isn't optional — it's the whole product."
