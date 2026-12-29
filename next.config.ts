@@ -19,6 +19,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    // Book covers.
+    remotePatterns: [
+      new URL(
+        "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/**",
+      ),
+    ],
+  },
   redirects() {
     return [{ source: "/blog", destination: "/", permanent: true }];
   },

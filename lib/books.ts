@@ -1,7 +1,13 @@
 import { cacheLife } from "next/cache";
 import { profile } from "@/content/profile";
 
-export type Book = { title: string; author: string; url: string };
+export type Book = {
+  title: string;
+  author: string;
+  url: string;
+  /** Missing when Goodreads has no cover for the book. */
+  cover?: string;
+};
 
 const shelf = "currently-reading";
 
@@ -51,20 +57,28 @@ async function fetchBooks(): Promise<Book[]> {
     throw new Error("Goodreads answered with something other than the shelf.");
   }
 
+  return html.split('class="gr_custom_each_container_').slice(1).map(parseBook);
+}
+
+function parseBook(html: string): Book {
   // Class names end with the widget ID.
-  const book =
-    /gr_custom_title_\d*">\s*<a[^>]*href="([^"?]+)[^>]*>([^<]+)<\/a>\s*<\/div>\s*<div class="gr_custom_author_\d*">\s*by\s*<a[^>]*>([^<]+)</g;
-  const books = Array.from(html.matchAll(book), ([, url, title, author]) => ({
+  const book = html.match(
+    /gr_custom_title_\d*">\s*<a[^>]*href="([^"?]+)[^>]*>([^<]+)<\/a>\s*<\/div>\s*<div class="gr_custom_author_\d*">\s*by\s*<a[^>]*>([^<]+)</,
+  );
+  if (!book) throw new Error("Could not read a book in the Goodreads answer.");
+
+  // Only addresses allowed in next.config.ts. Any other would break the page.
+  const cover = html.match(
+    /src="(https:\/\/i\.gr-assets\.com\/images\/S\/compressed\.photo\.goodreads\.com\/books\/\w+\/\d+)\._S[XY]\d+_\.jpg"/,
+  );
+  const [, url, title, author] = book;
+  return {
     title: decodeEntities(title),
     author: decodeEntities(author),
     url,
-  }));
-
-  const expected = html.split('class="gr_custom_each_container_').length - 1;
-  if (books.length !== expected) {
-    throw new Error(`Read ${books.length} of ${expected} Goodreads books.`);
-  }
-  return books;
+    // The widget links a thumbnail. This is the same cover, 475 pixels high.
+    cover: cover ? `${cover[1]}._SY475_.jpg` : undefined,
+  };
 }
 
 function decodeEntities(text: string): string {

@@ -129,22 +129,30 @@ export default async function HomePage() {
 
         {books.length > 0 && (
           <Section title="Currently reading">
-            <ul className="space-y-3">
+            <ul className="space-y-5">
               {books.map((book) => (
-                <li
-                  key={book.url}
-                  className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-                >
-                  <a href={book.url} className="title-link">
-                    {book.title}
-                  </a>
-                  <span className="shrink-0 text-muted text-sm">
-                    {book.author}
-                  </span>
+                <li key={book.url} className="flex items-center gap-4 sm:gap-5">
+                  <div className="aspect-2/3 w-16 shrink-0 overflow-hidden rounded-sm bg-line">
+                    {book.cover && (
+                      <Image
+                        src={book.cover}
+                        alt=""
+                        width={64}
+                        height={96}
+                        className="size-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div>
+                    <a href={book.url} className="title-link">
+                      {book.title}
+                    </a>
+                    <p className="mt-1 text-muted text-sm">{book.author}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-muted text-sm">
+            <p className="mt-6 text-muted text-sm">
               From my{" "}
               <a
                 href={`https://www.goodreads.com/user/show/${profile.goodreadsId}`}
