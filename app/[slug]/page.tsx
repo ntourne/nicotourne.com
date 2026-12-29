@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLink } from "@/components/site-link";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { articles } from "@/content/articles";
 import { profile } from "@/content/profile";
 import { formatDate, getArticle } from "@/lib/articles";
@@ -49,11 +48,10 @@ export default async function ArticlePage({ params }: PageProps<"/[slug]">) {
   return (
     <>
       <JsonLd data={articleStructuredData(article)} />
-      <header className="flex items-center justify-between gap-6">
+      <header>
         <Link href="/" className="text-link">
           {profile.name}
         </Link>
-        <ThemeToggle />
       </header>
 
       <main className="mt-16">
@@ -71,7 +69,7 @@ export default async function ArticlePage({ params }: PageProps<"/[slug]">) {
             <Content />
           </div>
           {alsoPublishedOn.length > 0 && (
-            <p className="mt-16 border-line border-t pt-6 text-muted">
+            <p className="mt-12 text-muted">
               Also published on{" "}
               {alsoPublishedOn.map((place, index) => (
                 <Fragment key={place.url}>

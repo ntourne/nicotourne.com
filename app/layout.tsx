@@ -2,6 +2,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { ThemeScript } from "@/components/theme-script";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
@@ -43,8 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <ThemeScript />
       </head>
-      <body className="mx-auto max-w-2xl px-6 pt-10 pb-16 font-sans sm:pt-16 sm:pb-24">
+      <body className="mx-auto max-w-2xl px-6 py-10 font-sans sm:py-16">
         {children}
+        <footer className="mt-16 flex items-center justify-between gap-6 border-line border-t pt-6 text-muted text-sm">
+          <p>{profile.footer}</p>
+          <ThemeToggle />
+        </footer>
       </body>
       {process.env.VERCEL_ENV === "production" && (
         <GoogleAnalytics gaId={profile.analyticsId} />

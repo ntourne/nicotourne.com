@@ -6,7 +6,6 @@ import { Avatar } from "@/components/avatar";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLink } from "@/components/site-link";
 import { SocialLink } from "@/components/social-link";
-import { ThemeToggle } from "@/components/theme-toggle";
 import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
@@ -32,16 +31,13 @@ export default async function HomePage() {
               {profile.name}
             </h1>
             <p className="mt-0.5 text-balance text-muted">{profile.tagline}</p>
-            <div className="mt-2.5 ml-[1.5px] flex flex-wrap items-center gap-x-5 gap-y-1.5">
-              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <SocialLink {...link} />
-                  </li>
-                ))}
-              </ul>
-              <ThemeToggle />
-            </div>
+            <ul className="mt-2.5 ml-[1.5px] flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <SocialLink {...link} />
+                </li>
+              ))}
+            </ul>
           </div>
           <Avatar />
         </div>
