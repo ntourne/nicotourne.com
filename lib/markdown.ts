@@ -36,7 +36,7 @@ ${writing.join("\n")}
 ## Side projects
 
 ${work.join("\n")}
-${books.length > 0 ? `\n## Currently reading\n\n${books.join("\n")}\n` : ""}
+${books.length > 0 ? `\n## Reading lately\n\n${books.join("\n")}\n` : ""}
 ## Contact
 
 ${contact.join("\n")}
