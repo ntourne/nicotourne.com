@@ -38,7 +38,8 @@ export default async function HomePage() {
               {profile.name}
             </h1>
             <p className="mt-0.5 text-balance text-muted">{profile.tagline}</p>
-            <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+            {/* Letters start about 2px inside their box and the logos don't, so the margin lines them up. */}
+            <ul className="mt-2.5 ml-0.5 flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
               {links.map((link) => (
                 <li key={link.label}>
                   <SocialLink {...link} />
