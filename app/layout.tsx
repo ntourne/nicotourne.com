@@ -16,11 +16,12 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name}, ${profile.role}`,
+    default: `${profile.name}, ${profile.role} at ${profile.company.name}`,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
   openGraph: { siteName: profile.name, locale: "en_US", type: "website" },
+  robots: { "max-image-preview": "large" },
   twitter: { card: "summary_large_image", creator: "@nicotourne" },
 };
 

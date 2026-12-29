@@ -1,54 +1,59 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { formatDate, listArticles } from "@/lib/articles";
+import { homeStructuredData } from "@/lib/structured-data";
+import avatar from "@/public/avatar.jpg";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
+};
 
 export default function HomePage() {
   return (
     <>
-      <header className="flex items-start justify-between gap-6">
-        <div>
-          <h1 className="font-semibold text-2xl tracking-tight">
-            {profile.name}
-          </h1>
-          <p className="mt-1 text-muted">
-            {profile.role} at {profile.company.name}
-          </p>
+      <JsonLd data={homeStructuredData()} />
+      <header>
+        <div className="flex items-center gap-4 sm:gap-5">
+          <Image
+            src={avatar}
+            alt={`Pixel art portrait of ${profile.name}`}
+            loading="eager"
+            sizes="80px"
+            className="size-16 rounded-md sm:size-20"
+          />
+          <div className="grow">
+            <h1 className="font-semibold text-2xl tracking-tight">
+              {profile.name}
+            </h1>
+            <p className="mt-1 text-muted">
+              {profile.role} at {profile.company.name}
+            </p>
+          </div>
+          <div className="self-start">
+            <ThemeToggle />
+          </div>
         </div>
-        <div className="mt-1.5">
-          <ThemeToggle />
-        </div>
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {links.map((link) => (
+            <li key={link.label}>
+              <a href={link.url} rel="me" className="text-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </header>
 
       <main>
-        <div className="mt-10 space-y-4 leading-7">
-          <p>
-            I build web products, mostly in crypto and finance. I’m currently a{" "}
-            {profile.role} at{" "}
-            <a href={profile.company.url} className="text-link">
-              {profile.company.name}
-            </a>
-            , which puts collateral and credit to work onchain and off,
-            privately and around the clock.
-          </p>
-          <p>
-            Before that I led Web3 products at{" "}
-            <a href="https://www.tally.xyz" className="text-link">
-              Tally
-            </a>
-            , including governance, airdrops and token sales, working with teams
-            such as Arbitrum, Uniswap and ZKsync. I also co-founded{" "}
-            <a href="https://beerealit.com" className="text-link">
-              BeeReal
-            </a>
-            , a digital agency, where I was CTO. I have an MBA from UNICEN,
-            teach at university and live in Argentina.
-          </p>
+        <div className="mt-10 space-y-4 leading-7 [&_a]:text-link">
+          <Bio />
         </div>
 
         <Section title="Writing">
@@ -119,18 +124,6 @@ export default function HomePage() {
           </ul>
         </Section>
       </main>
-
-      <footer className="mt-16 border-line border-t pt-6">
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
-          {links.map((link) => (
-            <li key={link.label}>
-              <a href={link.url} rel="me" className="text-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </footer>
     </>
   );
 }

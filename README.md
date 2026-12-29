@@ -30,6 +30,14 @@ List the other places it was published in `alsoPublishedOn`. Articles that live 
 
 - Role, links and analytics ID: `content/profile.ts`
 - Projects: `content/projects.tsx`
-- Bio: `app/page.tsx`
+- Bio: `content/bio.mdx`
+
+## For search engines and AI agents
+
+- `/llms.txt` describes the whole site in Markdown. `/<slug>.md` is the Markdown version of an article.
+- The normal addresses return Markdown too when a request asks for it with `Accept: text/markdown`.
+- Structured data is in `lib/structured-data.ts`, and the Markdown conversion is in `lib/markdown.ts`. A new MDX component needs a conversion there, or the build fails.
+
+All of it is generated from `content/`, so there is nothing to update by hand.
 
 Google Analytics loads only in production on Vercel.

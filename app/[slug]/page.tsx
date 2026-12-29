@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { articles } from "@/content/articles";
 import { profile } from "@/content/profile";
 import { formatDate, getArticle } from "@/lib/articles";
+import { articleStructuredData } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }));
@@ -21,7 +23,10 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.description,
-    alternates: { canonical: `/${slug}` },
+    alternates: {
+      canonical: `/${slug}`,
+      types: { "text/markdown": `/${slug}.md` },
+    },
     openGraph: {
       type: "article",
       title: article.title,
@@ -42,6 +47,7 @@ export default async function ArticlePage({ params }: PageProps<"/[slug]">) {
 
   return (
     <>
+      <JsonLd data={articleStructuredData(article)} />
       <header className="flex items-center justify-between gap-6">
         <Link href="/" className="text-link">
           {profile.name}

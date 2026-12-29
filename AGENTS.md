@@ -1,3 +1,11 @@
+# nicotourne.com
+
+Read `README.md` for how the site is organized and how to add content.
+
+- Content lives in `content/`. Pages, `llms.txt`, Markdown versions, structured data and the sitemap are generated from it.
+- Every page must stay static. `ensureStatic` in `app/layout.tsx` enforces it.
+- Before committing, run `pnpm lint`, `pnpm typecheck` and `pnpm build`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
