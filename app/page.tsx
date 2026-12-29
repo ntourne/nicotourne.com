@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Bio from "@/content/bio.mdx";
@@ -56,7 +56,7 @@ export default async function HomePage() {
 
       <main>
         <div className="mt-10 space-y-4 leading-7 [&_a]:text-link">
-          <Bio />
+          <Bio components={{ a: NewTabLink }} />
         </div>
 
         <Section title="Writing">
@@ -166,6 +166,15 @@ export default async function HomePage() {
         )}
       </main>
     </>
+  );
+}
+
+function NewTabLink({ href, children }: ComponentProps<"a">) {
+  return (
+    <a href={href} target="_blank" rel="noopener">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   );
 }
 
