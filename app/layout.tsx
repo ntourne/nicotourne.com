@@ -16,7 +16,7 @@ const geistSans = Geist({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name}, ${profile.role} at ${profile.company.name}`,
+    default: profile.name,
     template: `%s | ${profile.name}`,
   },
   description: profile.description,
