@@ -32,7 +32,7 @@ List the other places it was published in `alsoPublishedOn`. Articles that live 
 - Projects: `content/projects.tsx`
 - Bio: `content/bio.mdx`
 - Photo: `public/avatar.jpg`. Its hover effect uses `public/avatar-pixels.png`, a 72×24 strip with the same photo reduced to 24, 12 and 6 pixels, so change both together. The browser and phone icons, `app/icon.png` and `app/apple-icon.png`, are the head from the same photo.
-- Books: move them on or off the "currently reading" shelf in Goodreads. The site checks it about once a day, and hides the section when the shelf is empty or Goodreads is unavailable. The profile ID is in `content/profile.ts`.
+- Books: move them between the "currently reading" and "read" shelves in Goodreads. The site shows up to five: the ones on the first shelf, then the last ones you finished. It checks both about once a day, and hides the section when Goodreads is unavailable. The profile ID is in `content/profile.ts`.
 
 ## For search engines and AI agents
 

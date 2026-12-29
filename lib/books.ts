@@ -7,19 +7,47 @@ export type Book = {
   url: string;
   /** Missing when Goodreads has no cover for the book. */
   cover?: string;
+  /** False for books already finished. */
+  readingNow: boolean;
 };
 
-const shelf = "currently-reading";
+const maxBooks = 5;
 
 /**
- * The books on the Goodreads "currently reading" shelf, refreshed about once a day.
+ * Goodreads keeps the settings of the first request made with a widget ID and ignores
+ * later ones. Every shelf needs its own ID, and changing a setting needs a new one.
+ */
+const shelves = {
+  "currently-reading": { sort: "date_added", widgetId: "7301" },
+  read: { sort: "date_read", widgetId: "7302" },
+};
+
+type Shelf = keyof typeof shelves;
+
+/** The books being read now, then the last ones finished, up to five in total. */
+export async function getBooks(): Promise<Book[]> {
+  const [current, finished] = await Promise.all([
+    getShelf("currently-reading"),
+    getShelf("read"),
+  ]);
+  // The shelves refresh separately, so a book that just moved can be on both.
+  const isCurrent = new Set(current.map((book) => book.url));
+
+  return [
+    ...current,
+    ...finished.filter((book) => !isCurrent.has(book.url)),
+  ].slice(0, maxBooks);
+}
+
+/**
+ * The latest books on a Goodreads shelf, refreshed about once a day.
  * Returns an empty list when Goodreads is unavailable, and tries again an hour later.
  */
-export async function getCurrentBooks(): Promise<Book[]> {
+async function getShelf(shelf: Shelf): Promise<Book[]> {
   "use cache";
 
   try {
-    const books = await fetchBooks();
+    const books = await fetchBooks(shelf);
     cacheLife("days");
     return books;
   } catch (error) {
@@ -33,16 +61,16 @@ export async function getCurrentBooks(): Promise<Book[]> {
  * Goodreads has no API or RSS for shelves, so this reads the widget it offers for
  * personal websites: a script that contains the books as an HTML string.
  */
-async function fetchBooks(): Promise<Book[]> {
+async function fetchBooks(shelf: Shelf): Promise<Book[]> {
+  const { sort, widgetId } = shelves[shelf];
   const query = new URLSearchParams({
     shelf,
-    num_books: "10",
-    sort: "date_added",
+    sort,
+    num_books: String(maxBooks),
+    widget_id: widgetId,
     order: "d",
     show_title: "1",
     show_author: "1",
-    // Without an ID, Goodreads ignores the settings above and reuses old ones.
-    widget_id: "1",
   });
   const response = await fetch(
     `https://www.goodreads.com/review/custom_widget/${profile.goodreadsId}.books?${query}`,
@@ -57,10 +85,16 @@ async function fetchBooks(): Promise<Book[]> {
     throw new Error("Goodreads answered with something other than the shelf.");
   }
 
-  return html.split('class="gr_custom_each_container_').slice(1).map(parseBook);
+  return html
+    .split('class="gr_custom_each_container_')
+    .slice(1)
+    .map((book) => ({
+      ...parseBook(book),
+      readingNow: shelf === "currently-reading",
+    }));
 }
 
-function parseBook(html: string): Book {
+function parseBook(html: string): Omit<Book, "readingNow"> {
   // Class names end with the widget ID.
   const book = html.match(
     /gr_custom_title_\d*">\s*<a[^>]*href="([^"?]+)[^>]*>([^<]+)<\/a>\s*<\/div>\s*<div class="gr_custom_author_\d*">\s*by\s*<a[^>]*>([^<]+)</,

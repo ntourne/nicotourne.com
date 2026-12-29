@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/avatar";
+import { BookCover } from "@/components/book-cover";
 import { JsonLd } from "@/components/json-ld";
 import { SiteLink } from "@/components/site-link";
 import { SocialLink } from "@/components/social-link";
@@ -10,7 +10,7 @@ import Bio from "@/content/bio.mdx";
 import { links, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { formatDate, listArticles } from "@/lib/articles";
-import { getCurrentBooks } from "@/lib/books";
+import { getBooks } from "@/lib/books";
 import { homeStructuredData } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const books = await getCurrentBooks();
+  const books = await getBooks();
 
   return (
     <>
@@ -123,34 +123,10 @@ export default async function HomePage() {
         </Section>
 
         {books.length > 0 && (
-          <Section title="Currently reading">
-            <ul className="space-y-5">
+          <Section title="Reading lately">
+            <ul className="flex flex-wrap gap-4 sm:gap-5">
               {books.map((book) => (
-                <li
-                  key={book.url}
-                  className="flex items-center justify-between gap-4 sm:gap-5"
-                >
-                  <div>
-                    <SiteLink href={book.url} className="title-link">
-                      {book.title}
-                    </SiteLink>
-                    <p className="mt-1 text-muted text-sm">{book.author}</p>
-                  </div>
-                  <ImageLink
-                    href={book.url}
-                    className="aspect-2/3 w-16 rounded-sm bg-line"
-                  >
-                    {book.cover && (
-                      <Image
-                        src={book.cover}
-                        alt=""
-                        width={64}
-                        height={96}
-                        className="size-full object-cover"
-                      />
-                    )}
-                  </ImageLink>
-                </li>
+                <BookCover key={book.url} book={book} />
               ))}
             </ul>
             <p className="mt-6 text-muted text-sm">
