@@ -26,6 +26,56 @@
   --font-sans: var(--font-geist-sans);
 }
 
+@theme {
+  --animate-pixelate: pixelate 600ms step-end;
+  --animate-wave: wave 1.5s ease-in-out;
+
+  /* A flag moving in the wind, held at its left side. */
+  @keyframes wave {
+    15%,
+    45% {
+      transform: rotate(-14deg) skewY(10deg);
+    }
+    30%,
+    60% {
+      transform: rotate(12deg) skewY(-10deg);
+    }
+    75% {
+      transform: rotate(-8deg) skewY(6deg);
+    }
+    90% {
+      transform: rotate(4deg) skewY(-3deg);
+    }
+  }
+
+  /* Moves through the frames of avatar-pixels.png: 24, 12, 6, 12, 24. */
+  @keyframes pixelate {
+    0% {
+      opacity: 1;
+      background-position: 0%;
+    }
+    16% {
+      opacity: 1;
+      background-position: 50%;
+    }
+    33% {
+      opacity: 1;
+      background-position: 100%;
+    }
+    50% {
+      opacity: 1;
+      background-position: 50%;
+    }
+    66% {
+      opacity: 1;
+      background-position: 0%;
+    }
+    83% {
+      opacity: 0;
+    }
+  }
+}
+
 @layer base {
   html {
     background: var(--background);

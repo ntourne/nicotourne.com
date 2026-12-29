@@ -1,5 +1,7 @@
 "use client";
 
+import { useLayoutEffect } from "react";
+
 function toggleTheme() {
   const root = document.documentElement;
   const system = matchMedia("(prefers-color-scheme: dark)").matches
@@ -19,7 +21,24 @@ function toggleTheme() {
   }
 }
 
+/**
+ * ThemeScript does this while the HTML loads. The "not found" page is built in the
+ * browser instead, where that script doesn't run.
+ */
+function applySavedTheme() {
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") {
+      document.documentElement.dataset.theme = saved;
+    }
+  } catch {
+    // Storage can be blocked. The page follows the system.
+  }
+}
+
 export function ThemeToggle() {
+  useLayoutEffect(applySavedTheme, []);
+
   return (
     <button
       type="button"

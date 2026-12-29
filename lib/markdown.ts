@@ -4,7 +4,7 @@ import type { Article } from "@/content/articles";
 import { links, profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { formatDate, listArticles } from "@/lib/articles";
-import { getCurrentBooks } from "@/lib/books";
+import { getBooks } from "@/lib/books";
 
 /** The whole site as one Markdown page, in the llms.txt format (llmstxt.org). */
 export async function siteMarkdown(): Promise<string> {
@@ -17,8 +17,9 @@ export async function siteMarkdown(): Promise<string> {
     (project) =>
       `- [${project.name}](${project.links[0].url}): ${project.description}`,
   );
-  const books = (await getCurrentBooks()).map(
-    (book) => `- [${book.title}](${book.url}), by ${book.author}`,
+  const books = (await getBooks()).map(
+    (book) =>
+      `- [${book.title}](${book.url}), by ${book.author}${book.readingNow ? "" : " (finished)"}`,
   );
   const contact = links.map((link) => `- [${link.label}](${link.url})`);
 
@@ -35,7 +36,7 @@ ${writing.join("\n")}
 ## Side projects
 
 ${work.join("\n")}
-${books.length > 0 ? `\n## Currently reading\n\n${books.join("\n")}\n` : ""}
+${books.length > 0 ? `\n## Reading lately\n\n${books.join("\n")}\n` : ""}
 ## Contact
 
 ${contact.join("\n")}
