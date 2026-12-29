@@ -16,5 +16,4 @@ export const links = [
   { label: "GitHub", url: "https://github.com/ntourne" },
   { label: "LinkedIn", url: "https://www.linkedin.com/in/nicolastourne/" },
   { label: "X", url: "https://x.com/nicotourne" },
-  { label: "Email", url: "mailto:nicotourne@gmail.com" },
 ];
