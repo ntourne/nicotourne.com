@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #111112);
+  --foreground: light-dark(#1b1b1d, #ececee);
+  --muted: light-dark(#68686e, #9d9da5);
+  --line: light-dark(#e4e4e7, #2a2a2e);
+  --underline: light-dark(#bcbcc3, #55555d);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: text-decoration-color 150ms;
+  }
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* For titles in lists, where position already says "link". */
+@utility title-link {
+  @apply text-link;
+  text-decoration-color: transparent;
+}
+
+/* Article body, rendered from MDX. */
+@layer components {
+  .article {
+    line-height: 1.75;
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1.25rem;
+    }
+
+    a {
+      @apply text-link;
+    }
+
+    strong {
+      font-weight: 600;
+    }
+
+    h2 {
+      margin-top: 2.75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.25rem;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+
+    li::marker {
+      color: var(--muted);
+    }
+
+    blockquote {
+      border-left: 2px solid var(--line);
+      padding-left: 1.25rem;
+    }
+
+    figure {
+      margin-block: 2.25rem;
+    }
+
+    figure img {
+      height: auto;
+      border-radius: 6px;
+    }
+
+    figcaption {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+  }
+}
