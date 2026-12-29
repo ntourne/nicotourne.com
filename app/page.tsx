@@ -89,16 +89,19 @@ export default async function HomePage() {
           </ul>
         </Section>
 
-        <Section title="Projects">
+        <Section title="Side projects">
           <ul className="space-y-8">
             {projects.map((project) => (
               <li
                 key={project.name}
                 className="flex flex-col gap-4 sm:flex-row sm:gap-6"
               >
-                <div className="aspect-3/2 shrink-0 overflow-hidden rounded-md sm:w-48">
+                <ImageLink
+                  href={project.links[0].url}
+                  className="aspect-3/2 rounded-md sm:w-48"
+                >
                   {project.preview}
-                </div>
+                </ImageLink>
                 <div>
                   <h3 className="font-medium">
                     <SiteLink
@@ -134,7 +137,10 @@ export default async function HomePage() {
             <ul className="space-y-5">
               {books.map((book) => (
                 <li key={book.url} className="flex items-center gap-4 sm:gap-5">
-                  <div className="aspect-2/3 w-16 shrink-0 overflow-hidden rounded-sm bg-line">
+                  <ImageLink
+                    href={book.url}
+                    className="aspect-2/3 w-16 rounded-sm bg-line"
+                  >
                     {book.cover && (
                       <Image
                         src={book.cover}
@@ -144,7 +150,7 @@ export default async function HomePage() {
                         className="size-full object-cover"
                       />
                     )}
-                  </div>
+                  </ImageLink>
                   <div>
                     <SiteLink href={book.url} className="title-link">
                       {book.title}
@@ -162,12 +168,27 @@ export default async function HomePage() {
               >
                 Goodreads
               </SiteLink>
-              .
             </p>
           </Section>
         )}
       </main>
     </>
+  );
+}
+
+type ImageLinkProps = { href: string; className: string; children: ReactNode };
+
+/** An image that goes to the same place as the title next to it, so keyboards and screen readers skip it. */
+function ImageLink({ href, className, children }: ImageLinkProps) {
+  return (
+    <SiteLink
+      href={href}
+      aria-hidden="true"
+      tabIndex={-1}
+      className={`shrink-0 overflow-hidden motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:scale-105 ${className}`}
+    >
+      {children}
+    </SiteLink>
   );
 }
 
