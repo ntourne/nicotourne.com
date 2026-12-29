@@ -26,6 +26,37 @@
   --font-sans: var(--font-geist-sans);
 }
 
+@theme {
+  --animate-pixelate: pixelate 600ms step-end;
+
+  /* Moves through the frames of avatar-pixels.png: 24, 12, 6, 12, 24. */
+  @keyframes pixelate {
+    0% {
+      opacity: 1;
+      background-position: 0%;
+    }
+    16% {
+      opacity: 1;
+      background-position: 50%;
+    }
+    33% {
+      opacity: 1;
+      background-position: 100%;
+    }
+    50% {
+      opacity: 1;
+      background-position: 50%;
+    }
+    66% {
+      opacity: 1;
+      background-position: 0%;
+    }
+    83% {
+      opacity: 0;
+    }
+  }
+}
+
 @layer base {
   html {
     background: var(--background);
