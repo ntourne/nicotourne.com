@@ -71,11 +71,14 @@ function parseBook(html: string): Book {
   const cover = html.match(
     /src="(https:\/\/i\.gr-assets\.com\/images\/S\/compressed\.photo\.goodreads\.com\/books\/\w+\/\d+)\._S[XY]\d+_\.jpg"/,
   );
-  const [, url, title, author] = book;
+  // The widget only links to reviews. Images, even the "no cover" one, are named
+  // after the book's ID.
+  const bookId = html.match(/\/(\d+)\._S[XY]\d+_\.jpg"/)?.[1];
+  const [, reviewUrl, title, author] = book;
   return {
     title: decodeEntities(title),
     author: decodeEntities(author),
-    url,
+    url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : reviewUrl,
     // The widget links a thumbnail. This is the same cover, 475 pixels high.
     cover: cover ? `${cover[1]}._SY475_.jpg` : undefined,
   };

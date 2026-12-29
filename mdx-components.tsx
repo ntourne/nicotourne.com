@@ -1,7 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { SiteLink } from "@/components/site-link";
 
 type FigureProps = {
   src: string;
@@ -22,7 +22,7 @@ function Figure({ children, alt, ...image }: FigureProps) {
 }
 
 const components: MDXComponents = {
-  a: ({ href = "", children }) => <Link href={href}>{children}</Link>,
+  a: ({ href = "", children }) => <SiteLink href={href}>{children}</SiteLink>,
   Figure,
 };
 
