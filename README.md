@@ -28,7 +28,7 @@ List the other places it was published in `alsoPublishedOn`. Articles that live 
 
 ## Change other content
 
-- Tagline, role, footer text, links and analytics ID: `content/profile.ts`
+- Tagline, role, quote at the end of the homepage, footer text, links and analytics ID: `content/profile.ts`
 - Projects: `content/projects.tsx`
 - Bio: `content/bio.mdx`
 - Photo: `public/avatar.jpg`. Its hover effect uses `public/avatar-pixels.png`, a 72×24 strip with the same photo reduced to 24, 12 and 6 pixels, so change both together. The browser and phone icons, `app/icon.png` and `app/apple-icon.png`, are the head from the same photo.

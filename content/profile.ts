@@ -4,6 +4,12 @@ export const profile = {
   tagline: "Builder at heart, engineer by trade",
   role: "Principal Engineer",
   company: { name: "Twilight", url: "https://twilight.co" },
+  /** One of my posts on X, shown at the end of the homepage. */
+  quote: {
+    text: "Getting comfortable with being uncomfortable is the way to grow.",
+    date: "2026-12-02",
+    url: "https://x.com/nicotourne/status/2128079482883883434",
+  },
   footer: { text: "Greetings from Argentina", flag: "🇦🇷" },
   url: "https://nicotourne.com",
   description:

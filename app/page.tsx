@@ -140,6 +140,25 @@ export default async function HomePage() {
             </p>
           </Section>
         )}
+
+        <Section title="On my mind">
+          <figure>
+            <blockquote cite={profile.quote.url} className="leading-7">
+              <p>“{profile.quote.text}”</p>
+            </blockquote>
+            <figcaption className="mt-2 text-muted text-sm">
+              Posted on X,{" "}
+              <SiteLink
+                href={profile.quote.url}
+                className="text-foreground text-link"
+              >
+                <time dateTime={profile.quote.date}>
+                  {formatDate(profile.quote.date, "long")}
+                </time>
+              </SiteLink>
+            </figcaption>
+          </figure>
+        </Section>
       </main>
     </>
   );
