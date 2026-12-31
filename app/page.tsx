@@ -144,7 +144,7 @@ export default async function HomePage() {
         <Section title="On my mind">
           <figure>
             <blockquote cite={profile.quote.url} className="leading-7">
-              <p className="-indent-[0.4em]">“{profile.quote.text}”</p>
+              <p>“{profile.quote.text}”</p>
             </blockquote>
             <figcaption className="mt-2 text-muted text-sm">
               <SiteLink href={profile.quote.url} className="title-link">
