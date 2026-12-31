@@ -147,12 +147,14 @@ export default async function HomePage() {
               <p>“{profile.quote.text}”</p>
             </blockquote>
             <figcaption className="mt-2 text-muted text-sm">
-              <SiteLink href={profile.quote.url} className="title-link">
-                Posted on X,{" "}
+              Posted on X,{" "}
+              <SiteLink
+                href={profile.quote.url}
+                className="text-foreground text-link"
+              >
                 <time dateTime={profile.quote.date}>
                   {formatDate(profile.quote.date, "long")}
                 </time>
-                <span aria-hidden="true">{"\u00a0↗"}</span>
               </SiteLink>
             </figcaption>
           </figure>

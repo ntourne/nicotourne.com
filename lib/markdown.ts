@@ -41,7 +41,7 @@ ${books.length > 0 ? `\n## Reading lately\n\n${books.join("\n")}\n` : ""}
 
 > ${profile.quote.text}
 
-[Posted on X, ${formatDate(profile.quote.date, "long")}](${profile.quote.url})
+Posted on X, [${formatDate(profile.quote.date, "long")}](${profile.quote.url})
 
 ## Contact
 
