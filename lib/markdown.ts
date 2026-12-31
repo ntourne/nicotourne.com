@@ -37,7 +37,7 @@ ${writing.join("\n")}
 
 ${work.join("\n")}
 ${books.length > 0 ? `\n## Reading lately\n\n${books.join("\n")}\n` : ""}
-## Quote
+## On my mind
 
 > ${profile.quote.text}
 

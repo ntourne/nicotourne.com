@@ -141,23 +141,22 @@ export default async function HomePage() {
           </Section>
         )}
 
-        <figure className="mt-16">
-          <blockquote
-            cite={profile.quote.url}
-            className="text-balance text-xl leading-8 tracking-tight"
-          >
-            <p className="-indent-[0.4em]">“{profile.quote.text}”</p>
-          </blockquote>
-          <figcaption className="mt-3 text-muted text-sm">
-            <SiteLink href={profile.quote.url} className="title-link">
-              Posted on X,{" "}
-              <time dateTime={profile.quote.date}>
-                {formatDate(profile.quote.date, "long")}
-              </time>
-              <span aria-hidden="true">{"\u00a0↗"}</span>
-            </SiteLink>
-          </figcaption>
-        </figure>
+        <Section title="On my mind">
+          <figure>
+            <blockquote cite={profile.quote.url} className="leading-7">
+              <p className="-indent-[0.4em]">“{profile.quote.text}”</p>
+            </blockquote>
+            <figcaption className="mt-2 text-muted text-sm">
+              <SiteLink href={profile.quote.url} className="title-link">
+                Posted on X,{" "}
+                <time dateTime={profile.quote.date}>
+                  {formatDate(profile.quote.date, "long")}
+                </time>
+                <span aria-hidden="true">{"\u00a0↗"}</span>
+              </SiteLink>
+            </figcaption>
+          </figure>
+        </Section>
       </main>
     </>
   );
